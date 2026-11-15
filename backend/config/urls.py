@@ -11,6 +11,7 @@ admin.site.site_url = 'https://luislopes.dev.br'
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/social/', include('social.urls')),
     path('api/', include('portfolio.urls')),
 ]
 

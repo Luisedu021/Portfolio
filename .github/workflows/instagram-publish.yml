@@ -1,0 +1,29 @@
+# Publica no Instagram os posts aprovados no painel cujo horário chegou.
+# Chama POST /api/social/publish/ de hora em hora (07h–22h de Brasília); a API publica no máximo 1 por chamada.
+# Secrets do repositório (Settings → Secrets and variables → Actions):
+#   SOCIAL_API_URL   ex.: https://portfolio-api-90bz.onrender.com
+#   SOCIAL_API_TOKEN o mesmo SOCIAL_API_TOKEN do Render
+name: Publicar no Instagram
+
+on:
+  schedule:
+    - cron: '0 10-23 * * *'   # UTC = 07h–20h de Brasília
+    - cron: '0 0,1 * * *'     # 21h e 22h de Brasília
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publicar posts aprovados
+        env:
+          URL: ${{ secrets.SOCIAL_API_URL }}
+          TOKEN: ${{ secrets.SOCIAL_API_TOKEN }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$TOKEN" ]; then echo "Secrets SOCIAL_API_URL/SOCIAL_API_TOKEN não configurados."; exit 0; fi
+          # O Render free dorme: a 1ª chamada pode levar ~1 min para acordar o servidor.
+          curl -sS --fail-with-body --retry 3 --retry-delay 20 --retry-all-errors --max-time 150 \
+            -X POST -H "Authorization: Bearer $TOKEN" "${URL%/}/api/social/publish/" | tee result.json
+          echo
+          if grep -q '"failed": \[{' result.json; then echo "::error::Falha ao publicar (veja o painel)"; exit 1; fi

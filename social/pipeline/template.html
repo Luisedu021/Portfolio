@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Template de post — pipeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<!--
+  Template dos posts do pipeline (estilo tonal de social/posts-v2.html).
+  Uso: template.html?post=<URL file:/// da pasta do post>[&s=N]
+  A pasta precisa ter post.js (window.POST = {...}); o render.sh gera a partir do post.json.
+  Sem &s, mostra todos os slides lado a lado (para conferir no navegador).
+  Tipos de slide e campos: veja social/pipeline/formato.md.
+-->
+<style>
+  :root {
+    --navy-950: #041330; --navy-900: #051a3f; --navy-800: #07204b; --navy-700: #0b2d66;
+    --blue: #2f6bf0; --sky: #96c4ff; --mist: #cad3ff; --ice: #e4ebf7; --paper: #eef2f9;
+    --ink: #f2f4f7; --body-d: #a9b7d6; --body-l: #4a5878; --line-d: rgb(202 211 255 / .16); --line-l: rgb(7 32 75 / .14);
+    --display: 'Poppins', system-ui, sans-serif; --sans: 'Montserrat', system-ui, sans-serif;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9dee8; font-family: var(--sans); }
+  body.all { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; }
+  body.one { overflow: hidden; }
+  .err { font: 500 28px var(--sans); color: #a00; padding: 40px; white-space: pre-wrap; }
+
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; flex: none; padding: 104px 88px 0; color: var(--ink); }
+  .slide > * { position: relative; z-index: 1; }
+  .slide::after { content: ''; position: absolute; inset: 0; background: var(--grain); opacity: .07; mix-blend-mode: overlay; pointer-events: none; z-index: 3; }
+  .dark {
+    background:
+      radial-gradient(70% 45% at 32% -6%, rgb(150 196 255 / .42), transparent 70%),
+      radial-gradient(60% 40% at 105% 60%, rgb(47 107 240 / .22), transparent 70%),
+      linear-gradient(180deg, var(--navy-700) 0%, var(--navy-800) 38%, var(--navy-900) 70%, var(--navy-950) 100%);
+  }
+  .light { color: var(--navy-800); background: radial-gradient(80% 50% at 85% 0%, #dbe6fb, transparent 70%), var(--paper); }
+
+  .foot { position: absolute; z-index: 2; left: 88px; right: 88px; bottom: 56px; display: flex; align-items: center; justify-content: space-between; font: 500 19px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .foot .me { display: flex; align-items: center; gap: 14px; }
+  .foot .me img { height: 32px; }
+  .dark .foot { color: var(--mist); }
+  .light .foot { color: var(--navy-800); }
+  .light .foot .me img { filter: brightness(.25) saturate(2); }
+  .foot .sub { opacity: .6; letter-spacing: .08em; text-transform: none; }
+
+  .h { font: 400 84px/1.05 var(--display); letter-spacing: -.035em; }
+  .h.xl { font: 500 100px/1.04 var(--display); letter-spacing: -.03em; }
+  .dark .h .t2 { color: var(--sky); }
+  .light .h .t2 { color: var(--blue); }
+  .p { font: 400 32px/1.5 var(--sans); }
+  .dark .p { color: var(--body-d); }
+  .light .p { color: var(--body-l); }
+  .p b { font-weight: 600; }
+  .dark .p b { color: var(--ink); }
+  .light .p b { color: var(--navy-800); }
+  .p + .p { margin-top: 28px; }
+
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 9px 20px; border-radius: 999px; font: 500 21px var(--sans); white-space: nowrap; }
+  .chip.fill { background: var(--mist); color: var(--navy-800); }
+  .chip.line { border: 1.5px solid currentColor; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+
+  .btn { display: inline-flex; align-items: center; gap: 14px; padding: 22px 40px; border-radius: 999px; font: 500 28px var(--display); letter-spacing: -.01em; }
+  .dark .btn { background: var(--ice); color: var(--navy-800); }
+  .light .btn { background: var(--navy-800); color: var(--ice); }
+  .link { font: 500 26px var(--sans); }
+  .dark .link { color: var(--mist); }
+  .light .link { color: var(--navy-800); }
+
+  .card { border-radius: 28px; padding: 36px 38px; }
+  .dark .card { background: rgb(4 19 48 / .62); border: 1px solid var(--line-d); color: var(--ink); }
+  .light .card { background: #fff; border: 1px solid var(--line-l); }
+  .card .lbl { font: 500 20px var(--sans); letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+  .card .k { font: 400 40px/1.2 var(--display); letter-spacing: -.02em; margin-top: 14px; }
+
+  /* Lista */
+  .item { display: flex; gap: 32px; align-items: flex-start; padding: 36px 0; border-top: 1px solid var(--line-d); }
+  .light .item { border-color: var(--line-l); }
+  .item:last-child { border-bottom: 1px solid var(--line-d); }
+  .light .item:last-child { border-color: var(--line-l); }
+  .item .n { flex: none; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--ice); color: var(--navy-800); font: 500 32px var(--display); }
+  .light .item .n { background: var(--navy-800); color: var(--ice); }
+  .item .t { font: 400 44px/1.12 var(--display); letter-spacing: -.025em; }
+  .item .d { font: 400 26px/1.45 var(--sans); margin-top: 8px; }
+  .dark .item .d { color: var(--body-d); }
+  .light .item .d { color: var(--body-l); }
+
+  /* Número */
+  .big { font: 300 260px/1 var(--display); letter-spacing: -.06em; }
+  .dark .big { color: var(--sky); }
+  .light .big { color: var(--blue); }
+  .src { font: 400 20px var(--sans); opacity: .55; margin-top: 32px; }
+
+  /* Antes/depois */
+  .vs { display: grid; gap: 20px; }
+  .vs .card.bad { opacity: .78; }
+  .vs .card.good { background: var(--ice); color: var(--navy-800); border: 0; }
+  .light .vs .card.good { background: var(--navy-800); color: var(--ice); }
+
+  .arcs { position: absolute; z-index: 0; pointer-events: none; }
+  .arcs circle { fill: none; }
+  .slide.capa { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 200px; }
+  .center { text-align: center; }
+  .mt-24 { margin-top: 24px; } .mt-32 { margin-top: 32px; } .mt-40 { margin-top: 40px; } .mt-48 { margin-top: 48px; } .mt-64 { margin-top: 64px; }
+</style>
+<script>
+  const params = new URLSearchParams(location.search)
+  if (params.get('post')) document.write(`<script src="${params.get('post').replace(/\/$/, '')}/post.js"><\/script>`)
+</script>
+</head>
+<body class="all">
+<script>
+  const LOGO = '../../src/assets/logo-mark.svg'
+
+  // Escapa HTML e aplica a marcação dos textos: {{trecho}} = segundo tom (azul), **trecho** = negrito.
+  function fmt(text = '') {
+    return String(text)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\{\{(.+?)\}\}/g, '<span class="t2">$1</span>')
+      .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+      .replace(/\n/g, '<br />')
+  }
+  const chip = (text) => (text ? `<span class="chip fill"><span class="dot"></span>${fmt(text)}</span>` : '')
+  const paragraphs = (list = []) => [].concat(list).map((p) => `<p class="p">${fmt(p)}</p>`).join('')
+  // Sem contador de slides ("1/6") no rodapé: o Luís não quer numeração nos slides.
+  const foot = (handle) =>
+    `<div class="foot"><span class="me"><img src="${LOGO}" alt="" />Luís Eduardo</span><span class="sub">${handle}</span></div>`
+  const arcs = (style, color) => `<svg class="arcs" style="${style}" width="640" height="640" viewBox="0 0 640 640">${[300, 220, 140]
+    .map((r) => `<circle cx="320" cy="320" r="${r}" stroke="${color}" stroke-opacity=".08" stroke-width="40" />`).join('')}</svg>`
+
+  const LAYOUTS = {
+    capa: (s) => `
+      ${arcs('right:-240px;top:-200px', '#cad3ff')}
+      ${chip(s.chip)}
+      <h1 class="h xl mt-48">${fmt(s.titulo)}</h1>
+      ${s.texto ? `<p class="p mt-48" style="width:820px;font-size:34px">${fmt(s.texto)}</p>` : ''}`,
+    texto: (s) => `
+      ${chip(s.chip)}
+      <h2 class="h mt-32">${fmt(s.titulo)}</h2>
+      <div class="mt-48">${paragraphs(s.paragrafos || s.texto)}</div>`,
+    lista: (s) => `
+      ${chip(s.chip)}
+      <h2 class="h mt-32" style="font-size:72px">${fmt(s.titulo)}</h2>
+      <div class="mt-48">${(s.itens || []).map((item, i) => `
+        <div class="item"><span class="n">${i + 1}</span><div><div class="t">${fmt(item.titulo)}</div>${item.texto ? `<div class="d">${fmt(item.texto)}</div>` : ''}</div></div>`).join('')}
+      </div>`,
+    numero: (s) => `
+      ${chip(s.chip)}
+      <div class="big mt-64">${fmt(s.valor)}</div>
+      <h2 class="h mt-40" style="font-size:64px">${fmt(s.titulo)}</h2>
+      ${s.texto ? `<p class="p mt-32">${fmt(s.texto)}</p>` : ''}
+      ${s.fonte ? `<div class="src">Fonte: ${fmt(s.fonte)}</div>` : ''}`,
+    comparacao: (s) => `
+      ${chip(s.chip)}
+      <h2 class="h mt-32" style="font-size:72px">${fmt(s.titulo)}</h2>
+      <div class="vs mt-48">
+        <div class="card bad"><div class="lbl">${fmt(s.antes_rotulo || 'Antes')}</div><div class="k">${fmt(s.antes)}</div></div>
+        <div class="card good"><div class="lbl">${fmt(s.depois_rotulo || 'Depois')}</div><div class="k">${fmt(s.depois)}</div></div>
+      </div>`,
+    cta: (s, post) => `
+      <div class="center" style="padding-top:40px">
+        <img src="${LOGO}" alt="" style="height:64px;filter:brightness(.25) saturate(2)" />
+        <div class="mt-48"><span class="chip line">${fmt(s.chip || 'Vamos conversar')}</span></div>
+        <h2 class="h mt-32" style="font-size:92px">${fmt(s.titulo)}</h2>
+        ${s.texto ? `<p class="p mt-32" style="margin-inline:auto;width:820px">${fmt(s.texto)}</p>` : ''}
+        <div class="mt-48" style="display:flex;flex-direction:column;align-items:center;gap:22px"><span class="btn">${fmt(s.botao || 'Chama no direct')}</span><span class="link">${fmt(post.handle)}</span></div>
+      </div>
+      <svg class="arcs" style="left:-140px;bottom:-640px" width="1360" height="1100" viewBox="0 0 1360 1100">${[640, 520, 400]
+        .map((r) => `<circle cx="680" cy="680" r="${r}" stroke="#07204b" stroke-width="70" />`).join('')}</svg>`,
+  }
+  const DEFAULT_THEME = { capa: 'dark', texto: 'light', lista: 'dark', numero: 'dark', comparacao: 'light', cta: 'light' }
+
+  function render(post) {
+    post.handle = post.handle || '@luisdev.design'
+    return post.slides.map((s, i) => {
+      const layout = LAYOUTS[s.tipo]
+      if (!layout) throw new Error(`Slide ${i + 1}: tipo "${s.tipo}" não existe. Use: ${Object.keys(LAYOUTS).join(', ')}`)
+      const theme = s.tema || DEFAULT_THEME[s.tipo]
+      const footer = s.tipo === 'cta' ? '' : foot(post.handle)
+      return `<section class="slide ${s.tipo} ${theme}">${layout(s, post)}${footer}</section>`
+    }).join('')
+  }
+
+  try {
+    if (!window.POST) throw new Error('Nenhum post carregado. Abra com ?post=<URL da pasta com post.js>.')
+    document.body.innerHTML = render(window.POST)
+    if (params.get('s')) {
+      document.body.className = 'one'
+      const slides = [...document.querySelectorAll('.slide')]
+      slides.forEach((el, i) => (el.style.display = i === Number(params.get('s')) - 1 ? '' : 'none'))
+    }
+    // Aviso de texto estourando o slide (aparece no console e como borda vermelha na prévia).
+    document.querySelectorAll('.slide').forEach((el, i) => {
+      const overflow = [...el.children].some((c) => !c.classList.contains('arcs') && !c.classList.contains('foot') && c.getBoundingClientRect().bottom > el.getBoundingClientRect().bottom - 110)
+      if (overflow) { el.style.outline = '12px solid red'; console.error(`OVERFLOW slide ${i + 1}`) }
+      if (overflow) document.body.dataset.overflow = `${document.body.dataset.overflow || ''} ${i + 1}`.trim()
+    })
+  } catch (error) {
+    document.body.innerHTML = `<div class="err">${String(error.message).replace(/</g, '&lt;')}</div>`
+    console.error(error)
+  }
+</script>
+</body>
+</html>

@@ -209,7 +209,7 @@ export const contact = {
 
 export const socials = {
   linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/luisedulopes/', icon: iconLinkedin },
-  instagram: { label: 'Instagram', href: 'https://www.instagram.com/luis_edulopes/', icon: iconInstagram },
+  instagram: { label: 'Instagram', href: 'https://www.instagram.com/luisdev.design/', icon: iconInstagram },
   github: { label: 'GitHub', href: 'https://github.com/Luisedu021', icon: iconGithub },
   /** O link usa a mensagem inicial no idioma do site: veja socialLinks(). */
   whatsapp: { label: 'WhatsApp', href: '', icon: iconWhatsapp },

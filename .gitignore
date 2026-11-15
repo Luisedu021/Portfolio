@@ -35,3 +35,9 @@ backend/staticfiles/
 __pycache__/
 *.pyc
 .neon
+
+# Pipeline de posts: token local e posts gerados (as imagens ficam no painel/R2)
+social/pipeline/.env
+social/fila/
+social/pipeline/exemplo/*.png
+social/pipeline/exemplo/post.js

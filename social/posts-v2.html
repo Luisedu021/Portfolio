@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Posts v2 — estilo tonal</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /*
+   * v2: degradês tonais (um só matiz, do navy ao azul claro), grão, título em dois tons,
+   * chips e botões em pílula — cores da identidade (src/index.css).
+   */
+  :root {
+    --navy-950: #041330; --navy-900: #051a3f; --navy-800: #07204b; --navy-700: #0b2d66;
+    --blue: #2f6bf0; --blue-strong: #2456d6; --sky: #96c4ff; --mist: #cad3ff; --ice: #e4ebf7; --paper: #eef2f9;
+    --ink: #f2f4f7; --body-d: #a9b7d6; --body-l: #4a5878; --line-d: rgb(202 211 255 / .16); --line-l: rgb(7 32 75 / .14);
+    --display: 'Poppins', system-ui, sans-serif; --sans: 'Montserrat', system-ui, sans-serif;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9dee8; font-family: var(--sans); }
+  body.all { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; }
+  body.one { overflow: hidden; }
+
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; flex: none; padding: 88px 88px 0; color: var(--ink); }
+  .slide > * { position: relative; z-index: 1; }
+  .slide::after { content: ''; position: absolute; inset: 0; background: var(--grain); opacity: .07; mix-blend-mode: overlay; pointer-events: none; z-index: 3; }
+
+  /* Escuro: brilho azul-claro desfocado no topo, afundando no navy */
+  .dark {
+    background:
+      radial-gradient(70% 45% at 32% -6%, rgb(150 196 255 / .42), transparent 70%),
+      radial-gradient(60% 40% at 105% 60%, rgb(47 107 240 / .22), transparent 70%),
+      linear-gradient(180deg, var(--navy-700) 0%, var(--navy-800) 38%, var(--navy-900) 70%, var(--navy-950) 100%);
+  }
+  /* Claro: papel azulado com um véu suave */
+  .light { color: var(--navy-800); background: radial-gradient(80% 50% at 85% 0%, #dbe6fb, transparent 70%), var(--paper); }
+
+  /* Topo e rodapé */
+  .mark { height: 52px; }
+  .foot { position: absolute; z-index: 2; left: 88px; right: 88px; bottom: 56px; display: flex; align-items: center; justify-content: space-between; font: 500 19px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .foot .me { display: flex; align-items: center; gap: 14px; }
+  .foot .me img { height: 32px; }
+  .dark .foot { color: var(--mist); }
+  .light .foot { color: var(--navy-800); }
+  .foot .sub { opacity: .6; letter-spacing: .08em; text-transform: none; font-size: 19px; }
+
+  /* Título em dois tons, peso leve */
+  .h { font: 400 88px/1.04 var(--display); letter-spacing: -.035em; }
+  .h.xl { font-size: 104px; }
+  .h.md { font-size: 74px; }
+  .dark .h .t2 { color: var(--sky); }
+  .light .h .t2 { color: var(--blue); }
+  .p { font: 400 30px/1.5 var(--sans); }
+  .dark .p { color: var(--body-d); }
+  .light .p { color: var(--body-l); }
+  .p b { font-weight: 600; }
+  .dark .p b { color: var(--ink); }
+  .light .p b { color: var(--navy-800); }
+
+  /* Chips */
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 9px 20px; border-radius: 999px; font: 500 20px var(--sans); white-space: nowrap; }
+  .chip.fill { background: var(--mist); color: var(--navy-800); }
+  .chip.line { border: 1.5px solid currentColor; }
+  .dark .chip.line { color: var(--mist); border-color: rgb(202 211 255 / .5); }
+  .light .chip.line { color: var(--navy-800); border-color: rgb(7 32 75 / .35); }
+  .chip.glass { background: rgb(255 255 255 / .1); color: var(--ink); border: 1px solid rgb(255 255 255 / .18); }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+
+  /* Botões */
+  .cta { display: flex; align-items: center; gap: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 14px; padding: 20px 36px; border-radius: 999px; font: 500 26px var(--display); letter-spacing: -.01em; }
+  .dark .btn { background: var(--ice); color: var(--navy-800); }
+  .light .btn { background: var(--navy-800); color: var(--ice); }
+  .link { font: 500 24px var(--sans); }
+  .dark .link { color: var(--mist); }
+  .light .link { color: var(--navy-800); }
+
+  /* Cartões translúcidos */
+  .card { border-radius: 28px; padding: 32px 34px; }
+  .dark .card, .card.dk { background: rgb(4 19 48 / .62); border: 1px solid var(--line-d); backdrop-filter: blur(14px); color: var(--ink); }
+  .light .card { background: #fff; border: 1px solid var(--line-l); }
+  .card.dk { background: linear-gradient(180deg, var(--navy-700), var(--navy-900)); }
+  .card .k { font: 400 54px/1.05 var(--display); letter-spacing: -.03em; }
+  .card .k .t2 { color: var(--sky); }
+  .card .s { font: 400 22px/1.45 var(--sans); margin-top: 14px; color: var(--body-d); }
+
+  /* Ícones em círculo */
+  .ico { flex: none; display: grid; place-items: center; width: 100px; height: 100px; border-radius: 50%; background: var(--ice); color: var(--navy-800); }
+  .ico svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Serviços */
+  .svc { display: flex; gap: 34px; align-items: center; padding: 44px 0; border-top: 1px solid var(--line-d); }
+  .svc:last-child { border-bottom: 1px solid var(--line-d); }
+  .svc .t { font: 400 48px/1.1 var(--display); letter-spacing: -.025em; }
+  .svc .d { font: 400 25px/1.45 var(--sans); color: var(--body-d); margin-top: 8px; }
+
+  /* Projetos */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .col { position: relative; height: 760px; border-radius: 28px; overflow: hidden; }
+  .col img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .col .card { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 22px 22px 24px; border-radius: 22px; }
+  .col .card .n { font: 400 20px var(--sans); color: var(--mist); opacity: .8; }
+  .col .card .c { font: 400 34px/1.1 var(--display); letter-spacing: -.02em; margin: 6px 0 14px; }
+
+  /* Arcos (eco do logo) */
+  .arcs { position: absolute; z-index: 0; pointer-events: none; }
+  .arcs circle { fill: none; }
+
+  /* Aparelho */
+  .notebook { position: absolute; aspect-ratio: 636/376; filter: drop-shadow(0 40px 60px rgb(0 0 0 / .45)); }
+  .notebook .scr { position: absolute; z-index: 1; top: 2.2%; left: 8.96%; height: 91.14%; width: 82.07%; overflow: hidden; }
+  .notebook .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .notebook .bezel { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .notebook .notch { position: absolute; z-index: 2; top: .55%; left: 42.65%; height: 3.3%; width: 14.65%; border-radius: 0 0 8px 8px; background: #000; }
+
+  .mt-16 { margin-top: 16px; } .mt-24 { margin-top: 24px; } .mt-32 { margin-top: 32px; } .mt-40 { margin-top: 40px; } .mt-48 { margin-top: 48px; } .mt-64 { margin-top: 64px; } .mt-88 { margin-top: 88px; }
+  .row { display: flex; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; }
+</style>
+</head>
+<body class="all">
+
+<!-- 1 · Capa (composição da v1 + acabamento da v2) -->
+<section class="slide dark" data-post="1" style="padding-top:104px">
+  <img src="../src/assets/luis-photo.webp" alt="" style="position:absolute;z-index:0;right:-90px;bottom:0;height:1120px;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 28%),linear-gradient(to top,transparent 0%,#000 26%);-webkit-mask-composite:source-in;mask-composite:intersect" />
+  <span class="badge" style="display:inline-flex;align-items:center;gap:14px;padding:14px 26px;border-radius:999px;background:rgb(255 255 255 / .07);border:1.5px solid rgb(255 255 255 / .16);font:400 23px var(--sans);color:var(--body-d)"><b style="font-weight:600;color:var(--ink);letter-spacing:.02em">LUÍS EDUARDO</b><i style="width:6px;height:6px;border-radius:50%;background:var(--body-d)"></i>Product Designer · Automações e IA</span>
+  <h1 style="font:500 104px/1.04 var(--display);letter-spacing:-.03em;width:600px;margin-top:56px">Onde o design encontra o <span style="color:#3d7bf5">código limpo.</span></h1>
+  <p class="p mt-40" style="width:500px;font-size:32px">Ajudo startups e empresas a criar produtos web e mobile, do protótipo ao deploy.</p>
+  <div class="cta mt-48"><span class="btn">Arraste para conhecer →</span></div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />Luís Eduardo</span><span class="sub">@luisdev.design</span></div>
+</section>
+
+<!-- 2 · Sobre -->
+<section class="slide light" data-post="1">
+  <svg class="arcs" style="right:-260px;top:-260px" width="640" height="640" viewBox="0 0 640 640">
+    <circle cx="320" cy="320" r="300" stroke="#07204b" stroke-opacity=".07" stroke-width="40" />
+    <circle cx="320" cy="320" r="220" stroke="#07204b" stroke-opacity=".07" stroke-width="40" />
+    <circle cx="320" cy="320" r="140" stroke="#07204b" stroke-opacity=".07" stroke-width="40" />
+  </svg>
+  <span class="chip fill"><span class="dot"></span>Sobre</span>
+  <h2 class="h mt-32">Prazer,<br /><span class="t2">sou o Luís.</span></h2>
+  <p class="p mt-40">Estudante de <b>Ciência da Computação na UFMS</b>. Hoje sou <b>diretor comercial da Mega Jr. (gestão 2026)</b> e <b>UI/UX Designer e desenvolvedor na Ouronova</b>.</p>
+  <p class="p mt-24">Na Mega Jr., também criei sites e landing pages para clientes de diferentes nichos. E sou apaixonado por <b>automações com IA</b>.</p>
+  <div class="row gap-16 mt-48">
+    <div class="card dk" style="flex:1"><span class="chip glass">Wellnova</span><div class="k mt-24">Brasil <span class="t2">+ Europa</span></div><div class="s">clientes com quem lido no dia a dia</div></div>
+    <div class="card dk" style="flex:1"><span class="chip glass">Iron Capi</span><div class="k mt-24">Sebrae <span class="t2">Supernova</span></div><div class="s">reconhecido pelo desenvolvimento do app</div></div>
+  </div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />Luís Eduardo</span></div>
+</section>
+
+<!-- 3 · UFMS -->
+<section class="slide dark" data-post="1" style="padding:0">
+  <img src="render/ufms-mae.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:0" />
+  <div style="position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgb(5 26 63 / .25) 0%,transparent 25%,transparent 55%,rgb(4 19 48 / .55) 100%)"></div>
+  <div style="position:absolute;left:0;top:0;width:150px;height:150px;display:grid;place-items:center;background:var(--navy-800)"><img src="../src/assets/logo-mark.svg" alt="" style="height:64px" /></div>
+  <div class="card" style="position:absolute;left:56px;right:56px;bottom:56px;padding:40px 44px 44px;background:rgb(4 19 48 / .78);backdrop-filter:blur(18px)">
+    <div class="row gap-12"><span class="chip glass">UFMS</span><span class="chip fill">Campo Grande · MS</span></div>
+    <div class="h md mt-24" style="font-size:64px">O dia em que minha mãe<br /><span class="t2">conheceu a UFMS.</span></div>
+    <p class="p mt-24" style="font-size:26px">É daqui que saíram a Mega Jr., o Iron Capi e boa parte do que você vai ver neste perfil.</p>
+  </div>
+</section>
+
+<!-- 3 · Serviços -->
+<section class="slide dark" data-post="1">
+  <span class="chip fill"><span class="dot"></span>Serviços</span>
+  <h2 class="h md mt-32">Como eu ajudo<br /><span class="t2">você a crescer.</span></h2>
+  <div class="mt-48">
+    <div class="svc"><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" /></svg></span><div><div class="t">IA &amp; automações</div><div class="d">Agentes, chatbots e fluxos que trabalham sozinhos.</div></div></div>
+    <div class="svc"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg></span><div><div class="t">Product Design</div><div class="d">Produtos pensados para converter e gerar interesse.</div></div></div>
+    <div class="svc"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18M9 9v11" /></svg></span><div><div class="t">UI/UX Design</div><div class="d">Do wireframe ao protótipo, com foco em conversão.</div></div></div>
+    <div class="svc"><span class="ico"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6" /></svg></span><div><div class="t">Desenvolvimento</div><div class="d">Landing pages, aplicações web e apps no ar.</div></div></div>
+  </div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />Luís Eduardo</span></div>
+</section>
+
+<!-- 4 · Projetos -->
+<section class="slide dark" data-post="1">
+  <span class="chip fill"><span class="dot"></span>Projetos</span>
+  <h2 class="h md mt-32">Seis projetos,<br /><span class="t2">três frentes.</span></h2>
+  <div class="cols mt-48">
+    <div class="col"><img src="../src/assets/projects/garanhani-preview.jpg" alt="" /><div class="card"><div class="n">01</div><div class="c">Landing page</div><span class="chip fill" style="font-size:17px;padding:7px 16px">2 projetos</span></div></div>
+    <div class="col"><img src="../src/assets/projects/ironcapi-preview.jpg" alt="" /><div class="card"><div class="n">02</div><div class="c">UI/UX</div><span class="chip fill" style="font-size:17px;padding:7px 16px">2 projetos</span></div></div>
+    <div class="col"><img src="../src/assets/projects/wellnova-app-cover.jpg" alt="" /><div class="card"><div class="n">03</div><div class="c">Software</div><span class="chip fill" style="font-size:17px;padding:7px 16px">2 projetos</span></div></div>
+  </div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />Luís Eduardo</span></div>
+</section>
+
+<!-- 5 · Portfólio no ar -->
+<section class="slide dark" data-post="1">
+  <span class="chip fill"><span class="dot"></span>Novo</span>
+  <h2 class="h md mt-32">Meu portfólio<br /><span class="t2">está no ar.</span></h2>
+  <p class="p mt-32" style="width:800px">Cada projeto com desafio, processo e resultado, em português e inglês.</p>
+  <div class="cta mt-40"><span class="btn">Link na bio</span><span class="link">@luisdev.design</span></div>
+  <div class="notebook" style="left:80px;top:650px;width:920px">
+    <div class="scr"><img src="render/site-hero.png" alt="" /></div><span class="notch"></span>
+    <img class="bezel" src="../src/assets/mockups/device-notebook.png" alt="" />
+  </div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />Luís Eduardo</span></div>
+</section>
+
+<!-- 7 · CTA (último slide do post 1) -->
+<section class="slide light" data-post="1" style="text-align:center;padding-top:120px">
+  <img class="mark" src="../src/assets/logo-mark.svg" alt="" style="filter:brightness(.25) saturate(2);height:64px" />
+  <div class="mt-48"><span class="chip line">Vamos conversar</span></div>
+  <h2 class="h mt-32" style="font-size:96px">Vamos discutir<br /><span class="t2">o seu projeto?</span></h2>
+  <div class="cta mt-48" style="flex-direction:column;gap:22px"><span class="btn">Link na bio</span><span class="link">@luisdev.design</span></div>
+  <svg class="arcs" style="left:-140px;bottom:-560px" width="1360" height="1100" viewBox="0 0 1360 1100">
+    <circle cx="680" cy="680" r="640" stroke="#07204b" stroke-width="70" />
+    <circle cx="680" cy="680" r="520" stroke="#07204b" stroke-width="70" />
+    <circle cx="680" cy="680" r="400" stroke="#07204b" stroke-width="70" />
+  </svg>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search)
+  if (q.has('p')) {
+    document.body.className = 'one'
+    const slides = [...document.querySelectorAll(`.slide[data-post="${q.get('p')}"]`)]
+    document.querySelectorAll('.slide').forEach((el) => (el.style.display = 'none'))
+    slides[Number(q.get('s')) - 1].style.display = ''
+  }
+</script>
+</body>
+</html>

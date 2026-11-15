@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Thumbnail do portfólio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { margin: 0; overflow: hidden; background: #0b0d14; }
+  .t {
+    position: relative; overflow: hidden; color: #f2f4f7; font-family: 'Montserrat', sans-serif;
+    background:
+      radial-gradient(700px 520px at 80% 105%, rgb(47 107 240 / .55), transparent 62%),
+      radial-gradient(640px 520px at -6% -10%, #111d3d, transparent 70%),
+      linear-gradient(180deg, #0b0d14, #0a0c13);
+  }
+  .t::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / .16) 1.4px, transparent 1.6px);
+    background-size: 48px 48px; background-position: 24px 24px;
+    -webkit-mask-image: radial-gradient(600px 460px at 72% 45%, #000, transparent 75%);
+    opacity: .5;
+  }
+  .t > * { position: absolute; }
+  .badge { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px; background: rgb(255 255 255 / .06); border: 1.5px solid rgb(255 255 255 / .14); font: 400 20px 'Montserrat'; color: #9aa3b2; white-space: nowrap; }
+  .badge b { font-weight: 600; color: #f2f4f7; }
+  .badge i { width: 5px; height: 5px; border-radius: 50%; background: #7d8696; }
+  h1 { font: 500 76px/1.04 'Poppins'; letter-spacing: -.03em; }
+  h1 span { color: #2f6bf0; }
+  .photo {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to top, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+  .fade { background: linear-gradient(transparent, #0a0c13 75%); }
+  .url { display: inline-flex; align-items: center; gap: 14px; padding: 10px 10px 10px 26px; border-radius: 999px; background: #2f6bf0; font: 500 22px 'Poppins'; color: #fff; box-shadow: 0 12px 40px rgb(47 107 240 / .45); }
+  .url span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #2f6bf0; font-size: 22px; }
+
+  /* 16:9 — destaque do Linktree / prévia de link */
+  .wide { width: 1200px; height: 675px; }
+  .wide .badge { left: 80px; top: 84px; }
+  .wide h1 { left: 80px; top: 170px; width: 620px; }
+  .wide .url { left: 80px; top: 500px; }
+  .wide .photo { right: 40px; bottom: -40px; height: 700px; }
+  .wide .fade { right: 0; bottom: -10px; width: 520px; height: 160px; }
+
+  /* 1:1 — botão clássico */
+  .square { width: 1080px; height: 1080px; }
+  .square .badge { left: 72px; top: 80px; font-size: 22px; }
+  .square h1 { left: 72px; top: 170px; width: 560px; font-size: 92px; }
+  .square .url { left: 72px; top: 820px; font-size: 26px; }
+  .square .photo { right: -110px; bottom: 0; height: 1000px; }
+  .square .fade { right: -60px; bottom: -20px; width: 640px; height: 240px; }
+</style>
+</head>
+<body>
+<div class="t" id="t">
+  <div class="badge"><b>LUÍS EDUARDO</b><i></i>Product Designer · Automações e IA</div>
+  <h1>Onde o design encontra o <span>código limpo.</span></h1>
+  <img class="photo" src="../src/assets/luis-photo.webp" alt="" />
+  <div class="url">Ver portfólio <span>↗</span></div>
+</div>
+<script>
+  // ?v=wide (padrão) ou ?v=square
+  document.getElementById('t').classList.add(new URLSearchParams(location.search).get('v') || 'wide')
+</script>
+</body>
+</html>

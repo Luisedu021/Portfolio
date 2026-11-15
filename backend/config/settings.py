@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'portfolio',
+    'social',
 ]
 
 MIDDLEWARE = [
@@ -147,6 +148,13 @@ WHATSAPP_TOKEN = os.getenv('WHATSAPP_TOKEN', '')
 WHATSAPP_PHONE_NUMBER_ID = os.getenv('WHATSAPP_PHONE_NUMBER_ID', '')
 WHATSAPP_TEMPLATE = os.getenv('WHATSAPP_TEMPLATE', 'contato_recebido')
 WHATSAPP_TEMPLATE_LANG = os.getenv('WHATSAPP_TEMPLATE_LANG', 'pt_BR')
+
+# Pipeline de posts do Instagram (app social/). SOCIAL_API_TOKEN protege a API usada pelo pipeline e pelo
+# GitHub Actions; INSTAGRAM_ACCESS_TOKEN é o token inicial (depois ele é renovado e guardado no banco).
+SOCIAL_API_TOKEN = os.getenv('SOCIAL_API_TOKEN', '')
+INSTAGRAM_ACCESS_TOKEN = os.getenv('INSTAGRAM_ACCESS_TOKEN', '')
+INSTAGRAM_USER_ID = os.getenv('INSTAGRAM_USER_ID', '')
+INSTAGRAM_API_VERSION = os.getenv('INSTAGRAM_API_VERSION', 'v23.0')
 
 LOGGING = {
     'version': 1,

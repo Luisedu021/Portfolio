@@ -51,6 +51,12 @@ services:
       # Remetente num domínio verificado no Resend, ex.: Portfólio <contato@seudominio.dev.br>
       - key: DEFAULT_FROM_EMAIL
         sync: false
+      # Pipeline de posts do Instagram (backend/social/). Senha da API do pipeline e do GitHub Actions.
+      - key: SOCIAL_API_TOKEN
+        sync: false
+      # Token de longa duração da API do Instagram (só o inicial; depois é renovado e fica no banco)
+      - key: INSTAGRAM_ACCESS_TOKEN
+        sync: false
       # Login do painel /admin/, criado no build
       - key: DJANGO_SUPERUSER_USERNAME
         sync: false

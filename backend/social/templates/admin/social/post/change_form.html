@@ -1,0 +1,43 @@
+{% extends "admin/change_form.html" %}
+{% comment %}
+  Tela de aprovação do post: galeria dos slides e botões de decisão no lugar dos botões padrão de salvar.
+  Cada botão é tratado em social/admin.py (BUTTONS / save_model / response_change).
+{% endcomment %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <style>
+    .post-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 4px 0 12px; scroll-snap-type: x mandatory; max-width: 100%; }
+    .post-slide { flex: none; scroll-snap-align: start; }
+    .post-slide img { display: block; width: 270px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; border: 1px solid var(--hairline-color); }
+    .field-gallery .readonly { max-width: 100%; overflow: hidden; }
+    .field-gallery .flex-container { display: block; }
+    .field-caption textarea { min-height: 260px; }
+    .post-decision { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .post-decision input { margin: 0 !important; }
+    .post-decision .approve { background: #1f7a4a; }
+    .post-decision .changes { background: #b7791f; }
+    .post-decision .discard { background: #8a8f98; }
+    .post-decision .hint { color: var(--body-quiet-color); font-size: 13px; flex-basis: 100%; }
+    @media (max-width: 767px) { .post-slide img { width: 78vw; } .post-decision input { flex: 1 1 45%; } }
+  </style>
+{% endblock %}
+
+{% block submit_buttons_bottom %}
+  {% if original.status == 'publicado' %}
+    <div class="submit-row">
+      {% if original.permalink %}<a href="{{ original.permalink }}" target="_blank" rel="noopener">Ver no Instagram</a>{% endif %}
+    </div>
+  {% else %}
+    <div class="submit-row post-decision">
+      <input type="submit" class="default approve" name="_approve" value="Aprovar">
+      <input type="submit" class="changes" name="_changes" value="Pedir ajuste">
+      <input type="submit" name="_publish" value="Publicar agora">
+      <input type="submit" class="discard" name="_discard" value="Descartar">
+      <input type="submit" name="_continue" value="Só salvar">
+      <span class="hint">"Pedir ajuste" usa o campo "seu pedido de ajuste". Edições na legenda valem para qualquer botão.</span>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block submit_buttons_top %}{% endblock %}

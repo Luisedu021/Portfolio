@@ -1,0 +1,20 @@
+{
+  "title": "EXEMPLO — Seu site perde cliente no celular",
+  "pillar": "educar",
+  "topic": "Experiência mobile em sites de comércio local",
+  "scheduled_for": null,
+  "sources": [],
+  "review_notes": "Post de exemplo do formato, sem fatos externos.",
+  "slides": [
+    { "tipo": "capa", "chip": "Site & vendas", "titulo": "Seu site está {{espantando cliente}} no celular?", "texto": "3 sinais rápidos para conferir hoje, sem precisar entender de código." },
+    { "tipo": "texto", "chip": "O problema", "titulo": "Quem chega pelo Instagram {{chega pelo celular.}}", "paragrafos": ["Se o cardápio, o catálogo ou o botão de WhatsApp **não aparecem de cara**, a pessoa volta pro feed.", "E ela não te avisa: só não compra."] },
+    { "tipo": "lista", "chip": "Confira", "titulo": "3 sinais de que {{precisa ajustar}}", "itens": [
+      { "titulo": "Demora pra abrir", "texto": "Fotos pesadas travam a página no 4G." },
+      { "titulo": "Botão escondido", "texto": "O WhatsApp fica no rodapé, depois de muita rolagem." },
+      { "titulo": "Texto miúdo", "texto": "Precisa dar zoom para ler preço e horário." }
+    ] },
+    { "tipo": "comparacao", "chip": "Na prática", "titulo": "O mesmo site, {{outra experiência}}", "antes": "Cliente procura o telefone e desiste.", "depois": "Botão de WhatsApp fixo: um toque e a conversa começa." },
+    { "tipo": "cta", "titulo": "Quer que eu olhe {{o seu site?}}", "texto": "Mando um diagnóstico rápido, de graça, com o que melhorar primeiro.", "botao": "Chama no direct" }
+  ],
+  "caption": "Seu site pode estar perdendo cliente e você nem fica sabendo. 📱\n\nQuem vem do Instagram abre no celular. Se o site demora, esconde o WhatsApp ou exige zoom, a pessoa volta pro feed.\n\nArrasta pro lado e confere os 3 sinais →\n\nQuer um diagnóstico rápido do seu? Me chama no direct.\n\n#marketingdigital #sitesparaempresas #pequenosnegocios #ux #campogrande"
+}

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Posts de lançamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Tokens do site (src/index.css, modo escuro) */
+  :root {
+    --page: #0b0c10; --subtle: #0f1117; --muted: #151821; --surface: #1a1d26;
+    --hero-soft: #0b0d14; --hero-mid: #111d3d; --hero-glow: #1c3f8f;
+    --brand: #2f6bf0; --brand-strong: #2456d6; --brand-subtle: #172544; --brand-light: #96c4ff;
+    --tag: #0b0c10; --tag-fg: #cad3ff;
+    --title: #e6edff; --ink: #f2f4f7; --heading: #e4e7ec; --body: #9aa3b2; --faint: #7d8696; --line: #2a2f3b;
+    --glass-bg: rgb(255 255 255 / .06); --glass-border: rgb(255 255 255 / .14);
+    --display: 'Poppins', system-ui, sans-serif; --sans: 'Montserrat', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #05060a; font-family: var(--sans); color: var(--ink); }
+  body.all { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px; }
+  body.all h6 { font: 600 20px var(--sans); color: var(--body); align-self: flex-start; margin-top: 24px; }
+  body.one { overflow: hidden; }
+  body.one h6 { display: none; }
+
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden; flex: none;
+    padding: 104px 88px 0;
+    background:
+      radial-gradient(820px 620px at 92% 108%, rgb(47 107 240 / .42), transparent 62%),
+      radial-gradient(760px 640px at -8% -6%, var(--hero-mid), transparent 70%),
+      linear-gradient(180deg, var(--hero-soft), #0a0c13);
+  }
+  .slide.flat { background: radial-gradient(900px 700px at 100% 0%, rgb(47 107 240 / .18), transparent 60%), var(--subtle); }
+  .slide.brand { background: radial-gradient(900px 800px at 80% 20%, #3b78ff, transparent 70%), linear-gradient(160deg, var(--brand-strong), #0a1834); }
+  /* Grade de âncoras do hero */
+  .slide::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgb(255 255 255 / .16) 1.4px, transparent 1.6px);
+    background-size: 54px 54px; background-position: 27px 27px;
+    -webkit-mask-image: radial-gradient(700px 600px at 75% 45%, #000, transparent 75%);
+    mask-image: radial-gradient(700px 600px at 75% 45%, #000, transparent 75%);
+    opacity: .5;
+  }
+  .slide > * { position: relative; }
+  .slide.mid { display: flex; flex-direction: column; justify-content: center; padding-bottom: 150px; }
+
+  /* Rodapé fixo de cada slide */
+  .foot { position: absolute; left: 88px; right: 88px; bottom: 60px; display: flex; align-items: center; justify-content: space-between; font: 500 22px var(--sans); color: var(--body); }
+  .foot .me { display: flex; align-items: center; gap: 14px; }
+  .foot .me img { height: 38px; }
+  .foot .n { font-family: var(--display); letter-spacing: .05em; }
+  .foot .swipe { display: flex; align-items: center; gap: 10px; color: var(--title); }
+
+  /* Tipografia (escala do site, ampliada para 1080px) */
+  .badge { display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px; border-radius: 999px; background: var(--glass-bg); border: 1.5px solid var(--glass-border); font: 400 23px var(--sans); color: var(--body); }
+  .badge b { font-weight: 600; color: var(--ink); letter-spacing: .02em; }
+  .badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; background: var(--tag); border: 1.5px solid var(--line); font: 500 22px var(--sans); color: var(--tag-fg); letter-spacing: .02em; }
+  .chip.solid { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .over { font: 500 24px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--brand-light); }
+  .hero { font: 500 104px/1.04 var(--display); letter-spacing: -.03em; color: var(--ink); }
+  .sec { font: 700 112px/.94 var(--display); letter-spacing: -.05em; text-transform: uppercase; color: var(--title); }
+  .sec.md { font-size: 92px; }
+  .h2 { font: 600 62px/1.15 var(--display); letter-spacing: -.015em; color: var(--title); }
+  .lead { font: 400 34px/1.5 var(--sans); color: var(--body); }
+  .lead strong { color: var(--ink); font-weight: 600; }
+  .acc { color: var(--brand); }
+  .acc-l { color: #5b8cff; }
+  .stack { display: flex; flex-direction: column; }
+  .row { display: flex; }
+  .gap-16 { gap: 16px; } .gap-24 { gap: 24px; } .gap-32 { gap: 32px; } .gap-48 { gap: 48px; }
+  .mt-24 { margin-top: 24px; } .mt-40 { margin-top: 40px; } .mt-56 { margin-top: 56px; } .mt-72 { margin-top: 72px; }
+
+  .card { background: rgb(26 29 38 / .78); border: 1.5px solid var(--line); border-radius: 28px; padding: 40px; }
+  .stat .v { font: 600 92px/1 var(--display); letter-spacing: -.04em; color: var(--title); }
+  .stat .v .acc { color: #5b8cff; }
+  .stat .l { font: 500 26px/1.4 var(--sans); color: var(--body); margin-top: 14px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 22px; padding: 14px 14px 14px 40px; border-radius: 999px; background: var(--brand); color: #fff; font: 500 30px var(--display); box-shadow: 0 16px 60px rgb(47 107 240 / .45); }
+  .btn span { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--brand); font-size: 34px; }
+
+  /* Aparelhos (mesma geometria de DeviceMockups.tsx) */
+  .dev { position: absolute; filter: drop-shadow(0 40px 60px rgb(0 0 0 / .55)); }
+  .dev > img.bezel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .dev .scr { position: absolute; overflow: hidden; background: #fff; }
+  .dev .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .phone { aspect-ratio: 139/268; }
+  .phone .scr { top: 2.99%; left: 7.91%; height: 93.66%; width: 83.45%; border-radius: 14% / 6.5%; }
+  .tablet { aspect-ratio: 322/416; }
+  .tablet .scr { top: 3.85%; left: 5.28%; height: 92.31%; width: 89.44%; }
+  .notebook { aspect-ratio: 636/376; }
+  .notebook .scr { top: 2.2%; left: 8.96%; height: 91.14%; width: 82.07%; border-radius: .3%; }
+  .notebook .notch { position: absolute; top: .55%; left: 42.65%; height: 3.3%; width: 14.65%; border-radius: 0 0 8px 8px; background: #000; }
+  .notebook > img.bezel { z-index: 0; }
+  .notebook .scr { z-index: 1; }
+  .notebook .notch { z-index: 2; }
+
+  /* Linhas de serviço */
+  .svc { border-top: 1.5px solid var(--line); padding: 34px 0; display: grid; grid-template-columns: 96px 1fr; column-gap: 16px; }
+  .svc:last-child { border-bottom: 1.5px solid var(--line); }
+  .svc .num { font: 500 26px var(--display); color: var(--brand-light); padding-top: 12px; }
+  .svc .t { font: 400 58px/1 var(--display); letter-spacing: -.05em; text-transform: uppercase; color: var(--title); }
+  .svc .d { font: 400 26px/1.45 var(--sans); color: var(--body); margin-top: 12px; }
+
+  /* Colunas de projeto */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .col { border-radius: 28px; overflow: hidden; background: var(--surface); border: 1.5px solid var(--line); height: 800px; position: relative; }
+  .col img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .col .meta { position: absolute; left: 0; right: 0; bottom: 0; padding: 200px 28px 32px; background: linear-gradient(transparent, rgb(7 10 18 / .98) 45%); }
+  .col .no { font: 700 64px/1 var(--display); letter-spacing: -.05em; color: rgb(255 255 255 / .9); }
+  .col .cat { font: 600 30px var(--display); color: var(--title); margin-top: 10px; }
+  .col .cnt { font: 500 22px var(--sans); color: var(--body); margin-top: 6px; }
+
+  /* Fluxo (estilo AutomationFlow) */
+  .flow { display: flex; flex-direction: column; gap: 0; }
+  .step { display: grid; grid-template-columns: 92px 1fr; gap: 28px; align-items: center; padding: 26px 32px; border-radius: 24px; background: rgb(26 29 38 / .82); border: 1.5px solid var(--line); }
+  .step .k { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 22px; background: var(--brand-subtle); color: var(--brand-light); font: 600 34px var(--display); }
+  .step .t { font: 600 38px var(--display); color: var(--title); letter-spacing: -.01em; }
+  .step .d { font: 400 25px/1.4 var(--sans); color: var(--body); margin-top: 4px; }
+  .arrow { height: 40px; margin-left: 76px; border-left: 2px dashed rgb(150 196 255 / .45); }
+
+  .quote { font: 500 70px/1.18 var(--display); letter-spacing: -.025em; color: var(--ink); }
+  .quote .mark { color: var(--brand); font-size: 160px; line-height: .6; display: block; margin-bottom: 20px; font-weight: 600; }
+  .note { font: 400 22px/1.4 var(--sans); color: var(--faint); }
+  .list li { list-style: none; display: flex; gap: 22px; font: 400 32px/1.45 var(--sans); color: var(--body); }
+  .list li::before { content: ''; flex: none; width: 14px; height: 14px; margin-top: 16px; border-radius: 4px; background: var(--brand); }
+  .list li strong { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body class="all">
+
+<!-- ============================ POST 1 · APRESENTAÇÃO ============================ -->
+<h6>Post 1 · Apresentação</h6>
+
+<section class="slide" data-post="1">
+  <div class="badge"><b>LUÍS EDUARDO</b><i></i>Product Designer · Automações e IA</div>
+  <h1 class="hero mt-56" style="width:600px">Onde o design encontra o <span class="acc">código limpo.</span></h1>
+  <p class="lead mt-40" style="width:520px">Ajudo startups e empresas a criar produtos web e mobile, do protótipo ao deploy.</p>
+  <img src="../src/assets/luis-photo.webp" alt="" style="position:absolute;right:-90px;bottom:0;height:1120px;filter:drop-shadow(0 30px 80px rgb(0 0 0 / .5))" />
+  <div style="position:absolute;right:-60px;bottom:-40px;width:760px;height:320px;background:linear-gradient(transparent,#0a0c13 70%)"></div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span><span class="swipe">Arraste <span class="acc-l">→</span></span></div>
+</section>
+
+<section class="slide mid flat" data-post="1">
+  <div class="over">Sobre</div>
+  <h2 class="sec mt-24">Prazer,<br />sou o <span class="acc">Luís.</span></h2>
+  <p class="lead mt-56" style="font-size:32px">Estudante de <strong>Ciência da Computação na UFMS</strong>. Hoje sou <strong>diretor comercial da Mega Jr. (gestão 2026)</strong> e <strong>UI/UX Designer e desenvolvedor na Ouronova</strong>.</p>
+  <p class="lead mt-24" style="font-size:32px">Na Mega Jr., também criei sites e landing pages para clientes de diferentes nichos. E sou apaixonado por <strong>automações com IA</strong>: transformar tarefas repetitivas em processos que funcionam sozinhos.</p>
+  <div class="row gap-16 mt-56">
+    <div class="card stat" style="flex:1"><div class="v" style="font-size:60px">Brasil <span class="acc">+</span> Europa</div><div class="l">clientes com quem lido na Wellnova</div></div>
+    <div class="card stat" style="flex:1"><div class="v" style="font-size:60px">Sebrae</div><div class="l">reconhecido no Supernova pelo desenvolvimento do Iron Capi</div></div>
+  </div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide flat" data-post="1">
+  <h2 class="sec md">Como eu ajudo<br />você a <span class="acc">crescer?</span></h2>
+  <div class="mt-56">
+    <div class="svc"><div class="num">01</div><div><div class="t">IA &amp; automações</div><div class="d">Agentes, chatbots e fluxos automáticos que economizam tempo e geram conversão.</div></div></div>
+    <div class="svc"><div class="num">02</div><div><div class="t">Product Design</div><div class="d">Pensamento de produto que converte e gera interesse no público.</div></div></div>
+    <div class="svc"><div class="num">03</div><div><div class="t">UI/UX Design</div><div class="d">Psicologia do design e layouts que convertem, do wireframe ao protótipo.</div></div></div>
+    <div class="svc"><div class="num">04</div><div><div class="t">Desenvolvimento</div><div class="d">Landing pages, aplicações web e apps, com deploy e performance.</div></div></div>
+  </div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide" data-post="1">
+  <h2 class="sec">Meus <span class="acc">projetos</span></h2>
+  <p class="lead mt-24" style="width:820px">Seis projetos em três frentes, todos no meu portfólio.</p>
+  <div class="cols mt-56">
+    <div class="col"><img src="../src/assets/projects/garanhani-preview.jpg" alt="" /><div class="meta"><div class="no">01</div><div class="cat">Landing page</div><div class="cnt">2 projetos</div></div></div>
+    <div class="col"><img src="../src/assets/projects/ironcapi-preview.jpg" alt="" /><div class="meta"><div class="no">02</div><div class="cat">UI/UX</div><div class="cnt">2 projetos</div></div></div>
+    <div class="col"><img src="../src/assets/projects/wellnova-app-cover.jpg" alt="" /><div class="meta"><div class="no">03</div><div class="cat">Software</div><div class="cnt">2 projetos</div></div></div>
+  </div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide" data-post="1">
+  <div class="chip solid">Novo</div>
+  <h2 class="sec md mt-40">Meu portfólio<br />está <span class="acc">no ar.</span></h2>
+  <p class="lead mt-40" style="width:820px">Cada projeto com <strong>desafio, processo e resultado</strong>, em português e inglês, no claro e no escuro.</p>
+  <div class="dev notebook" style="left:60px;top:660px;width:960px">
+    <div class="scr"><img src="render/site-hero.png" alt="" /></div><span class="notch"></span>
+    <img class="bezel" src="../src/assets/mockups/device-notebook.png" alt="" />
+  </div>
+  <div class="foot" style="z-index:2"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide mid brand" data-post="1">
+  <h2 class="sec md" style="color:#fff">Vamos discutir<br />o seu projeto?</h2>
+  <p class="lead mt-40" style="color:#dbe5ff;width:840px">Conte a sua ideia e vamos conversar sobre como eu posso ajudar.</p>
+  <div class="mt-56"><span class="btn">Link na bio <span>↗</span></span></div>
+  <div class="card mt-72" style="background:rgb(7 16 40 / .45);border-color:rgb(255 255 255 / .18)">
+    <div class="over" style="color:#cad3ff">Nos próximos posts</div>
+    <ul class="list mt-24 stack gap-16">
+      <li style="color:#dbe5ff"><span><strong style="color:#fff">Wellnova:</strong> do site ao sistema numa plataforma de IA</span></li>
+      <li style="color:#dbe5ff"><span><strong style="color:#fff">Iron Capi:</strong> 90+ telas em 7 dias com IA</span></li>
+    </ul>
+  </div>
+  <div class="foot" style="color:#dbe5ff"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />Siga @luisdev.design</span></div>
+</section>
+
+<!-- ============================ POST 2 · CASE WELLNOVA ============================ -->
+<h6>Post 2 · Case Wellnova</h6>
+
+<section class="slide" data-post="2">
+  <div class="row gap-16"><span class="chip">Case 01</span><span class="chip">Landing page</span><span class="chip">Software</span></div>
+  <h1 class="sec mt-40" style="font-size:150px">Wellnova</h1>
+  <p class="lead mt-32" style="width:860px;margin-top:32px">Do site ao sistema: <strong>design e código</strong> para uma plataforma de IA em óleo e gás.</p>
+  <div class="dev notebook" style="left:-30px;top:620px;width:930px">
+    <div class="scr"><img src="../src/assets/projects/wellnova-desktop.jpg" alt="" /></div><span class="notch"></span>
+    <img class="bezel" src="../src/assets/mockups/device-notebook.png" alt="" />
+  </div>
+  <div class="dev phone" style="right:60px;top:700px;width:250px">
+    <div class="scr"><img src="../src/assets/projects/wellnova-mobile.jpg" alt="" /></div>
+    <img class="bezel" src="../src/assets/mockups/device-phone.png" alt="" />
+  </div>
+  <div class="foot" style="z-index:2"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span><span class="swipe">Arraste <span class="acc-l">→</span></span></div>
+</section>
+
+<section class="slide mid flat" data-post="2">
+  <div class="over">O projeto</div>
+  <h2 class="h2 mt-24">IA para a integridade de poços de <span class="acc-l">óleo e gás.</span></h2>
+  <p class="lead mt-40">A Wellnova transforma dados brutos em decisões para operações de óleo e gás, com clientes <strong>no Brasil e na Europa.</strong></p>
+  <p class="lead mt-24">Atuei em duas frentes:</p>
+  <div class="row gap-16 mt-40">
+    <div class="card" style="flex:1"><span class="chip">Hotsite · Front-end</span><div class="h2 mt-24" style="font-size:44px">Refatoração do código</div><p class="lead mt-24" style="font-size:27px">O site público da marca.</p></div>
+    <div class="card" style="flex:1;border-color:rgb(47 107 240 / .6)"><span class="chip solid">Plataforma · UI/UX</span><div class="h2 mt-24" style="font-size:44px">Redesign de um módulo</div><p class="lead mt-24" style="font-size:27px">O sistema usado no dia a dia.</p></div>
+  </div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide mid" data-post="2">
+  <div class="over">O desafio</div>
+  <p class="quote mt-72"><span class="mark">“</span>Um erro de preenchimento obrigava o usuário a <span class="acc-l">refazer todo o processo.</span></p>
+  <p class="lead mt-56" style="width:860px">Fluxos incompletos num software de operação: cada erro custava tempo e paciência de quem usa o sistema todo dia.</p>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide mid flat" data-post="2">
+  <div class="over">No sistema</div>
+  <h2 class="sec md mt-24">Redesign<br />dos <span class="acc">fluxos</span></h2>
+  <div class="flow mt-56">
+    <div class="step"><div class="k">01</div><div><div class="t">Onde o fluxo quebrava</div><div class="d">Os pontos em que um erro jogava o usuário de volta ao início.</div></div></div>
+    <div class="arrow"></div>
+    <div class="step"><div class="k">02</div><div><div class="t">Fluxos redesenhados</div><div class="d">Caminhos completos, sem perder o que já foi preenchido.</div></div></div>
+    <div class="arrow"></div>
+    <div class="step"><div class="k">03</div><div><div class="t">Interface aprimorada</div><div class="d">Uma camada visual mais clara para o módulo.</div></div></div>
+  </div>
+  <p class="note mt-40">As telas internas do sistema são confidenciais.</p>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide" data-post="2">
+  <div class="over">No site</div>
+  <h2 class="sec md mt-24">Código<br />mais <span class="acc">limpo</span></h2>
+  <p class="lead mt-40" style="width:560px">Refatorei o código do hotsite público: mais fácil de manter e evoluir, com a mesma cara da marca.</p>
+  <div class="dev tablet" style="right:150px;top:560px;width:470px">
+    <div class="scr"><img src="../src/assets/projects/wellnova-tablet.jpg" alt="" /></div>
+    <img class="bezel" src="../src/assets/mockups/device-tablet.png" alt="" />
+  </div>
+  <div class="dev phone" style="right:50px;top:770px;width:220px">
+    <div class="scr"><img src="../src/assets/projects/wellnova-mobile.jpg" alt="" /></div>
+    <img class="bezel" src="../src/assets/mockups/device-phone.png" alt="" />
+  </div>
+  <div class="foot" style="z-index:2"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide mid brand" data-post="2">
+  <div class="over" style="color:#cad3ff">Resultado</div>
+  <h2 class="h2 mt-24" style="color:#fff;font-size:68px">Fluxos que não punem o erro do usuário, e um site mais fácil de evoluir.</h2>
+  <p class="lead mt-40" style="color:#dbe5ff">Design e código no mesmo projeto: é assim que eu gosto de trabalhar.</p>
+  <div class="mt-72"><span class="btn">Seu produto também? Link na bio <span>↗</span></span></div>
+  <div class="foot" style="color:#dbe5ff"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />Siga @luisdev.design</span></div>
+</section>
+
+<!-- ============================ POST 3 · CASE IRON CAPI ============================ -->
+<h6>Post 3 · Case Iron Capi</h6>
+
+<section class="slide" data-post="3">
+  <div class="row gap-16"><span class="chip">Case 02</span><span class="chip">UI/UX</span><span class="chip">App</span></div>
+  <h1 class="hero mt-40" style="font-size:120px;width:480px">90+ telas em <span class="acc">7 dias.</span></h1>
+  <p class="lead mt-40" style="width:430px">Como levamos o <strong>Iron Capi</strong> da ideia ao protótipo, com IA em cada etapa.</p>
+  <div class="dev phone" style="right:250px;top:330px;width:300px;transform:rotate(-6deg)">
+    <div class="scr"><img src="../src/assets/projects/ironcapi-mobile-home.jpg" alt="" /></div>
+    <img class="bezel" src="../src/assets/mockups/device-phone.png" alt="" />
+  </div>
+  <div class="dev phone" style="right:-30px;top:590px;width:300px;transform:rotate(5deg)">
+    <div class="scr"><img src="../src/assets/projects/ironcapi-mobile-photo.jpg" alt="" /></div>
+    <img class="bezel" src="../src/assets/mockups/device-phone.png" alt="" />
+  </div>
+  <div class="foot" style="z-index:2"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span><span class="swipe">Arraste <span class="acc-l">→</span></span></div>
+</section>
+
+<section class="slide flat" data-post="3">
+  <div class="over">O projeto</div>
+  <h2 class="sec mt-24">Iron<br /><span class="acc">Capi</span></h2>
+  <p class="lead mt-40" style="width:540px">App de <strong>treino gamificado</strong> para universitários, selecionado pelo <strong>Sebrae</strong> para o <strong>Integra UFMS.</strong></p>
+  <div class="card mt-56" style="width:540px"><div class="over" style="font-size:20px">Meu papel</div><div class="h2 mt-24" style="font-size:44px">Tech lead de um time de 4 pessoas</div></div>
+  <div class="dev phone" style="right:70px;top:250px;width:390px">
+    <div class="scr"><img src="../src/assets/projects/ironcapi-cover.jpg" alt="" /></div>
+    <img class="bezel" src="../src/assets/mockups/device-phone.png" alt="" />
+  </div>
+  <div class="foot" style="z-index:2"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide mid" data-post="3">
+  <div class="over">O desafio</div>
+  <p class="quote mt-72"><span class="mark">“</span>Sair da ideia para um <span class="acc-l">protótipo funcional</span> a tempo do Integra.</p>
+  <p class="lead mt-56" style="width:860px">Com um time <strong>pequeno e multidisciplinar</strong>, e pouco tempo para errar.</p>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide mid flat" data-post="3">
+  <div class="over">O processo</div>
+  <h2 class="sec md mt-24">IA em cada<br /><span class="acc">etapa</span></h2>
+  <div class="flow mt-56">
+    <div class="step"><div class="k">01</div><div><div class="t">Referências</div><div class="d">Busca e curadoria de apps e padrões de mercado.</div></div></div>
+    <div class="arrow"></div>
+    <div class="step"><div class="k">02</div><div><div class="t">Análise</div><div class="d">O que funciona, o que não funciona e por quê.</div></div></div>
+    <div class="arrow"></div>
+    <div class="step"><div class="k">03</div><div><div class="t">Geração de telas</div><div class="d">Telas criadas em escala a partir das decisões do time.</div></div></div>
+    <div class="arrow"></div>
+    <div class="step"><div class="k">04</div><div><div class="t">Revisão</div><div class="d">Cada tela revisada antes de entrar no protótipo.</div></div></div>
+  </div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide mid" data-post="3">
+  <div class="over">Os números</div>
+  <h2 class="sec md mt-24">O <span class="acc">resultado</span></h2>
+  <div class="mt-56" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card stat"><div class="v">90<span class="acc">+</span></div><div class="l">telas desenhadas</div></div>
+    <div class="card stat"><div class="v">7</div><div class="l">dias até o protótipo no ar</div></div>
+    <div class="card stat"><div class="v">60<span class="acc">+</span></div><div class="l">respostas na pesquisa com universitários</div></div>
+    <div class="card stat" style="border-color:rgb(47 107 240 / .6)"><div class="v"><span class="acc">~</span>75%</div><div class="l">deixaram contato como interessados</div></div>
+  </div>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide flat" data-post="3">
+  <div class="over">As telas</div>
+  <div class="dev phone" style="left:60px;top:300px;width:300px;transform:rotate(-4deg)">
+    <div class="scr"><img src="../src/assets/projects/ironcapi-cover.jpg" alt="" /></div>
+    <img class="bezel" src="../src/assets/mockups/device-phone.png" alt="" />
+  </div>
+  <div class="dev phone" style="left:375px;top:220px;width:330px;z-index:1">
+    <div class="scr"><img src="../src/assets/projects/ironcapi-mobile-home.jpg" alt="" /></div>
+    <img class="bezel" src="../src/assets/mockups/device-phone.png" alt="" />
+  </div>
+  <div class="dev phone" style="right:60px;top:300px;width:300px;transform:rotate(4deg)">
+    <div class="scr"><img src="../src/assets/projects/ironcapi-mobile-photo.jpg" alt="" /></div>
+    <img class="bezel" src="../src/assets/mockups/device-phone.png" alt="" />
+  </div>
+  <p class="lead" style="position:absolute;left:88px;right:88px;top:1000px;text-align:center">Onboarding, home com recomendações de treino e o check-in com foto.</p>
+  <div class="foot"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />@luisdev.design</span></div>
+</section>
+
+<section class="slide mid brand" data-post="3">
+  <h2 class="sec md" style="color:#fff">Quer tirar o<br />seu app do papel?</h2>
+  <p class="lead mt-40" style="color:#dbe5ff;width:860px">O protótipo do Iron Capi está no ar. Teste pelo link do portfólio e me conte o que achou.</p>
+  <div class="mt-56"><span class="btn">Link na bio <span>↗</span></span></div>
+  <div class="foot" style="color:#dbe5ff"><span class="me"><img src="../src/assets/logo-mark.svg" alt="" />Siga @luisdev.design</span></div>
+</section>
+
+<script>
+  // ?p=2&s=3 mostra só o slide 3 do post 2 (usado no render.sh); sem parâmetros mostra tudo.
+  const q = new URLSearchParams(location.search)
+  if (q.has('p')) {
+    document.body.className = 'one'
+    const slides = [...document.querySelectorAll(`.slide[data-post="${q.get('p')}"]`)]
+    document.querySelectorAll('.slide').forEach((el) => (el.style.display = 'none'))
+    slides[Number(q.get('s')) - 1].style.display = ''
+  }
+</script>
+</body>
+</html>
